@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Computer Essentials Quiz</title>
+
+<link rel="stylesheet" href="style.css" />
+
+<!-- EmailJS library -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function() {
+    emailjs.init("K050wx49i_RQzr5oT");
+  })();
+</script>
+<style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .app { max-width: 500px; margin: auto; }
+    .hidden { display: none; }
+    .btn { display: block; margin: 8px 0; padding: 10px; cursor: pointer; }
+    input[type="text"], input[type="email"] { width: 100%; padding: 8px; margin: 5px 0; }
+    #start-btn { margin-top: 10px; }
+</style>
+</head>
+<body> 
+<div class="app">
+
+    <!-- User Info Form -->
+    <div id="user-form">
+        <h1>Enter Your Details</h1>
+        <label>Name:</label>
+        <input type="text" id="user-name" placeholder="Your name" required>
+        <label>Email:</label>
+        <input type="email" id="user-email" placeholder="Your email" required>
+        <button id="start-btn" class="btn">Start Quiz</button>
+    </div>
+
+    <!-- Quiz Section -->
+    <div id="quiz-section" class="hidden">
+        <h1>Computer Essentials</h1>
+        <div class="quiz">
+            <h2 id="question">Question goes here</h2>
+            <div id="answers-buttons"></div>
+            <button id="next-btn" style="display:none;">Next</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const questions = [
+[
+  {
+    "question": "What does this element stand for in HTML: <li>?",
+    "answers": [
+      { "text": "Link Item", "correct": false },
+      { "text": "List Item", "correct": true },
+      { "text": "Line Input", "correct": false },
+      { "text": "Layout Index", "correct": false }
+    ]
+  },
+  {
+    "question": "What is the element <img> used for in HTML?",
+    "answers": [
+      { "text": "To insert a link", "correct": false },
+      { "text": "To create italic text", "correct": false },
+      { "text": "To display an image", "correct": true },
+      { "text": "To create a list", "correct": false }
+    ]
+  },
+  {
+    "question": "What does this element stand for in HTML: <ul>?",
+    "answers": [
+      { "text": "Underline Link", "correct": false },
+      { "text": "Universal Layout", "correct": false },
+      { "text": "Unordered List", "correct": true },
+      { "text": "Upper Level", "correct": false }
+    ]
+  },
+  {
+    "question": "What does this element stand for in HTML: <tr>?",
+    "answers": [
+      { "text": "Table Record", "correct": false },
+      { "text": "Text Row", "correct": false },
+      { "text": "Table Row", "correct": true },
+      { "text": "Table Reference", "correct": false }
+    ]
+  },
+  {
+    "question": "What does the element <span> represent in HTML?",
+    "answers": [
+      { "text": "A table cell", "correct": false },
+      { "text": "An inline container for text", "correct": true },
+      { "text": "A section heading", "correct": false },
+      { "text": "A line break", "correct": false }
+    ]
+  },
+  {
+    "question": "What does this element stand for in HTML: <td>?",
+    "answers": [
+      { "text": "Tabular Design", "correct": false },
+      { "text": "Table Data (a cell)", "correct": true },
+      { "text": "Text Data", "correct": false },
+      { "text": "Table Division", "correct": false }
+    ]
+  },
+  {
+    "question": "What attribute must be used to change the alignment of data in a cell?",
+    "answers": [
+      { "text": "position", "correct": false },
+      { "text": "layout", "correct": false },
+      { "text": "center", "correct": false },
+      { "text": "align", "correct": true }
+    ]
+  },
+  {
+    "question": "What element must be used to create a table in HTML?",
+    "answers": [
+      { "text": "<tab>", "correct": false },
+      { "text": "<t>", "correct": false },
+      { "text": "<table>", "correct": true },
+      { "text": "<tb>", "correct": false }
+    ]
+  },
+  {
+    "question": "What does the attribute 'cellpadding' do in a table?",
+    "answers": [
+      { "text": "Adds space inside each cell", "correct": true },
+      { "text": "Aligns the text in cells", "correct": false },
+      { "text": "Adds space between cells", "correct": false },
+      { "text": "Sets cell border thickness", "correct": false }
+    ]
+  },
+  {
+    "question": "What does the attribute 'bgcolor' do in HTML?",
+    "answers": [
+      { "text": "Sets the border color", "correct": false },
+      { "text": "Sets the background color", "correct": true },
+      { "text": "Changes text color", "correct": false },
+      { "text": "Changes font size", "correct": false }
+    ]
+  },
+  {
+    "question": "What does the element <ol> do in HTML?",
+    "answers": [
+      { "text": "Defines a column", "correct": false },
+      { "text": "Creates an unordered list", "correct": false },
+      { "text": "Creates an ordered (numbered) list", "correct": true },
+      { "text": "Inserts a line break", "correct": false }
+    ]
+  },
+  {
+    "question": "What does the element <hr> do in HTML?",
+    "answers": [
+      { "text": "Breaks a paragraph", "correct": false },
+      { "text": "Creates a heading", "correct": false },
+      { "text": "Defines a rule for alignment", "correct": false },
+      { "text": "Inserts a horizontal line", "correct": true }
+    ]
+  },
+  {
+    "question": "What does the attribute 'colspan' do in a table cell?",
+    "answers": [
+      { "text": "Aligns column content", "correct": false },
+      { "text": "Sets the column color", "correct": false },
+      { "text": "Adds padding inside the column", "correct": false },
+      { "text": "Makes a cell span across multiple columns", "correct": true }
+    ]
+  },
+  {
+    "question": "Which HTML element is used to create a hyperlink?",
+    "answers": [
+      { "text": "<a href>", "correct": true },
+      { "text": "Adds padding inside the column", "correct": false },
+      { "text": "Aligns column content", "correct": false },
+      { "text": "<link>", "correct": false }
+    ]
+  },
+  {
+    "question": "What does the element <br> do in HTML?",
+    "answers": [
+      { "text": "Breaks a line", "correct": true },
+      { "text": "Creates bold text", "correct": false },
+      { "text": "Creates a button", "correct": false },
+      { "text": "Defines a table row", "correct": false }
+    ]
+  },
+  {
+    "question": "Which element is used for the largest heading in HTML?",
+    "answers": [
+      { "text": "<h6>", "correct": false },
+      { "text": "<h1>", "correct": true },
+      { "text": "<heading>", "correct": false },
+      { "text": "<head>", "correct": false }
+    ]
+  },
+  {
+    "question": "Which HTML element is used to insert a line break?",
+    "answers": [
+      { "text": "<p>", "correct": false },
+      { "text": "<break>", "correct": false },
+      { "text": "<lb>", "correct": false },
+      { "text": "<br>", "correct": true }
+    ]
+  },
+  {
+    "question": "Which HTML element is used for italic text?",
+    "answers": [
+      { "text": "<italic>", "correct": false },
+      { "text": "<i>", "correct": true },
+      { "text": "<it>", "correct": false },
+      { "text": "<em>", "correct": false }
+    ]
+  },
+  {
+    "question": "Which HTML element is used to create a checkbox?",
+    "answers": [
+      { "text": "<input type='checkbox'>", "correct": true },
+      { "text": "<check>", "correct": false },
+      { "text": "<box>", "correct": false },
+      { "text": "<cb>", "correct": false }
+    ]
+  },
+  {
+    "question": "Which HTML element is used to add a numbered list?",
+    "answers": [
+      { "text": "<list>", "correct": false },
+      { "text": "<ul>", "correct": false },
+      { "text": "<ol>", "correct": true },
+      { "text": "<li>", "correct": false }
+    ]
+  }
+]
+
+
+
+]
+
+const questionElement = document.getElementById('question');
+const answersContainer = document.getElementById('answers-buttons');
+const nextButton = document.getElementById('next-btn');
+
+let currentQuestionIndex = 0;
+let score = 0;
+let answered = false;
+let userName = "";
+let userEmail = "";
+
+// Start button event
+document.getElementById('start-btn').addEventListener('click', () => {
+    const nameInput = document.getElementById('user-name').value.trim();
+    const emailInput = document.getElementById('user-email').value.trim();
+
+    if (!nameInput || !emailInput) {
+        alert("Please enter your name and email before starting.");
+        return;
+    }
+
+    userName = nameInput;
+    userEmail = emailInput;
+
+    document.getElementById('user-form').classList.add('hidden');
+    document.getElementById('quiz-section').classList.remove('hidden');
+    startQuiz();
+});
+
+function startQuiz() {
+    currentQuestionIndex = 0;
+    score = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+    resetState();
+    answered = false;
+    const currentQuestion = questions[currentQuestionIndex];
+    questionElement.textContent = `${currentQuestionIndex + 1}. ${currentQuestion.question}`;
+
+    if (currentQuestion.input) {
+        // Create input box for user answer
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = 'answer-input';
+        input.placeholder = 'Type your answer here';
+
+        // Add event listener for pressing Enter
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                processInputAnswer();
+            }
+        });
+
+        answersContainer.appendChild(input);
+        nextButton.style.display = 'none';
+
+        // Enable Next button only when user types something
+        input.addEventListener('input', () => {
+            if (input.value.trim() !== '') {
+                nextButton.style.display = 'block';
+            } else {
+                nextButton.style.display = 'none';
+            }
+        });
+    } else {
+        // Create answer buttons
+        currentQuestion.answers.forEach(answer => {
+            const btn = document.createElement("button");
+            btn.textContent = answer.text;
+            btn.classList.add("btn");
+            if (answer.correct) {
+                btn.dataset.correct = "true";
+            }
+            btn.addEventListener('click', selectAnswer);
+            answersContainer.appendChild(btn);
+        });
+        nextButton.style.display = 'none'; // hide Next until answer
+    }
+}
+
+function resetState() {
+    nextButton.style.display = "none";
+    answersContainer.innerHTML = "";
+}
+
+// For multiple choice questions
+function selectAnswer(e) {
+    if (answered) return;
+    answered = true;
+    const selectedButton = e.target;
+    const correct = selectedButton.dataset.correct === "true";
+
+    if (correct) {
+        score++;
+        selectedButton.style.backgroundColor = "green";
+    } else {
+        selectedButton.style.backgroundColor = "red";
+    }
+
+    // Highlight correct answer
+    Array.from(answersContainer.children).forEach(btn => {
+        if (btn.dataset.correct === "true") {
+            btn.style.backgroundColor = "green";
+        }
+        btn.disabled = true;
+    });
+
+    nextButton.style.display = 'block';
+}
+
+// Handle answer for input questions
+function processInputAnswer() {
+    if (answered) return;
+    answered = true;
+    const inputEl = document.getElementById('answer-input');
+    const userInput = inputEl.value.trim();
+    if (!userInput) {
+        alert("Please type an answer");
+        answered = false;
+        return;
+    }
+    const currentQuestion = questions[currentQuestionIndex];
+    // Check against all acceptable answers (case-insensitive)
+    const normalizedInput = userInput.toLowerCase();
+    const isCorrect = currentQuestion.correctAnswers.some(ans => ans.toLowerCase() === normalizedInput);
+    if (isCorrect) {
+        score++;
+        inputEl.style.backgroundColor = "lightgreen";
+    } else {
+        inputEl.style.backgroundColor = "salmon";
+    }
+    inputEl.disabled = true;
+    nextButton.style.display = 'block';
+}
+
+// Next button event
+nextButton.addEventListener('click', () => {
+    if (questions[currentQuestionIndex].input && !answered) {
+        processInputAnswer();
+        return;
+    }
+    currentQuestionIndex++;
+    if (currentQuestionIndex < questions.length) {
+        showQuestion();
+    } else {
+        finishQuiz();
+    }
+});
+
+function finishQuiz() {
+    const resultText = `${userName}, you completed the quiz! Your score: ${score} / ${questions.length}`;
+    questionElement.textContent = resultText;
+    resetState();
+
+    // Send results via emailjs
+    emailjs.send("service_885i0iw", "template_3f7db48", {
+        to_email: "nkosi@inkcubeko.org.za",
+        message: resultText
+    });
+    emailjs.send("service_885i0iw", "template_3f7db48", {
+        to_email: userEmail,
+        message: resultText
+    }).then(() => {
+        alert("Results sent to you and the participant!");
+    }).catch((error) => {
+        alert("Error sending results: " + JSON.stringify(error));
+    });
+}
+</script>
+</body>
+</html>
